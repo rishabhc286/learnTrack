@@ -41,6 +41,10 @@ Start the API without the `local` profile, with these environment variables. Tab
 | `SEED_DEMO` | `false` | `true` adds the demo account |
 | `DEMO_PASSWORD` | random, printed in the log | Password for the demo account |
 
+## Demo on Vercel
+
+[learntrack-lyart.vercel.app](https://learntrack-lyart.vercel.app) is the interface only, with sample data kept in your browser and no sign-in. It does not use the Spring Boot API; run the project as above for the full system.
+
 ## Tests
 
 ```bash

@@ -1,14 +1,19 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import api from '../lib/api';
+import { DEMO } from '../lib/demo';
 
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
 
+const USER_KEY = DEMO ? 'demo-user' : 'user';
+const DEMO_USER = { id: 1, name: 'Ananya Rao', email: 'demo@learntrack.dev', targetCareerRole: 'Java Backend Developer' };
+
 function stored() {
   try {
+    if (DEMO) return JSON.parse(localStorage.getItem(USER_KEY)) || DEMO_USER;
     return localStorage.getItem('token') ? JSON.parse(localStorage.getItem('user')) : null;
   } catch {
-    return null;
+    return DEMO ? DEMO_USER : null;
   }
 }
 
@@ -16,7 +21,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(stored);
 
   const keep = useCallback((u) => {
-    localStorage.setItem('user', JSON.stringify(u));
+    localStorage.setItem(USER_KEY, JSON.stringify(u));
     setUser(u);
   }, []);
 
@@ -33,7 +38,7 @@ export function AuthProvider({ children }) {
 
   // Check the saved session once; a 401 signs out through the interceptor.
   useEffect(() => {
-    if (localStorage.getItem('token')) api.get('/users/me').then((res) => keep(res.data), () => {});
+    if (!DEMO && localStorage.getItem('token')) api.get('/users/me').then((res) => keep(res.data), () => {});
   }, [keep]);
 
   async function authenticate(path, body) {

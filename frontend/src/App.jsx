@@ -1,6 +1,7 @@
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
 import { ConfirmProvider } from './components/Dialog';
+import { DEMO } from './lib/demo';
 import { useAuth } from './context/AuthContext';
 import { StudyProvider } from './context/StudyContext';
 import AuthPage from './pages/AuthPage';
@@ -41,7 +42,7 @@ export default function App() {
         <Route path="/goals" element={<GoalsPage />} />
         <Route path="/progress" element={<ProgressPage />} />
         <Route path="/skills" element={<SkillsPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
+        {!DEMO && <Route path="/profile" element={<ProfilePage />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

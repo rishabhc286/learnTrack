@@ -45,7 +45,11 @@ Demo account, `local` profile only: `demo@learntrack.dev`. Its password is `DEMO
 - `context/StudyContext` owns the roadmaps, the timer and the session dialog. After changing sessions or goals call `announceChange()`; every `useApi` reloads.
 - Use the helpers in `lib/format.js` for dates. API dates are `YYYY-MM-DD` in local time; `new Date('2026-01-02')` and `toISOString()` both shift days in India.
 - The timer stores timestamps, not a counter, so it survives reloads.
-- Never show sample data as if it were the user's, and never report success when a request failed.
+- Never show sample data as if it were the user's (the demo build says so in its notice), and never report success when a request failed.
+
+## Demo build (Vercel)
+
+`learntrack-lyart.vercel.app` deploys `main` with `frontend/vercel.json`, which runs `npm run build:demo`: no sign-in, no API, sample data kept in the visitor's browser. `frontend/src/demo/server.js` stands in for the API, so **change it along with any API change**. `src/demo/skills.json` is a copy of the backend's; a test checks they match. To put the real app online, host the API and remove `buildCommand` from `vercel.json`.
 
 ## Design
 
