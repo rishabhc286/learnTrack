@@ -13,6 +13,10 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 import java.util.Random;
+import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -20,10 +24,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Creates demo@learntrack.dev / learntrack-demo, with twelve weeks of history, if it isn't there already. */
+/** Creates demo@learntrack.dev, with twelve weeks of history, if it isn't there already. */
 @Component
 @ConditionalOnProperty("learntrack.seed-demo")
 class DemoData implements ApplicationRunner {
+    private static final Logger log = LoggerFactory.getLogger(DemoData.class);
     private static final String EMAIL = "demo@learntrack.dev";
 
     private final UserRepository users;
@@ -31,21 +36,23 @@ class DemoData implements ApplicationRunner {
     private final RoadmapRepository roadmaps;
     private final SessionRepository sessions;
     private final GoalRepository goals;
+    private final String configuredPassword;
 
     DemoData(UserRepository users, PasswordEncoder encoder, RoadmapRepository roadmaps, SessionRepository sessions,
-             GoalRepository goals) {
+             GoalRepository goals, @Value("${learntrack.demo-password}") String configuredPassword) {
         this.users = users;
         this.encoder = encoder;
         this.roadmaps = roadmaps;
         this.sessions = sessions;
         this.goals = goals;
+        this.configuredPassword = configuredPassword;
     }
 
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
         if (users.existsByEmail(EMAIL)) return;
-        User user = new User("Ananya Rao", EMAIL, encoder.encode("learntrack-demo"));
+        User user = new User("Ananya Rao", EMAIL, encoder.encode(choosePassword()));
         user.setTargetCareerRole("Java Backend Developer");
         Long id = users.save(user).getId();
         LocalDate today = LocalDate.now();
@@ -98,6 +105,13 @@ class DemoData implements ApplicationRunner {
         goal(id, "Finish Spring Security before the mini project review", Priority.HIGH, 60, today.plusDays(8));
         goal(id, "Solve 60 array and linked list problems", Priority.MEDIUM, 75, today.plusDays(21));
         goal(id, "Clear the Oracle Java quiz", Priority.LOW, 100, today.minusDays(10));
+    }
+
+    private String choosePassword() {
+        if (!configuredPassword.isBlank()) return configuredPassword;
+        String generated = UUID.randomUUID().toString().substring(0, 13);
+        log.warn("Demo account created: {} with password {}", EMAIL, generated);
+        return generated;
     }
 
     private void history(Long userId, LocalDate today, List<Topic> topics) {

@@ -21,7 +21,7 @@ npm test
 npm run build
 ```
 
-Demo account, `local` profile only: `demo@learntrack.dev` / `learntrack-demo`. To reset it, stop the API and delete `backend/data`.
+Demo account, `local` profile only: `demo@learntrack.dev`. Its password is `DEMO_PASSWORD`, or random and printed in the log on first start. Never commit a password, even a sample: GitGuardian fails the check. To reset the account, stop the API and delete `backend/data`.
 
 ## Layout
 

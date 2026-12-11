@@ -22,3 +22,5 @@ learntrack:
     secret: ${JWT_SECRET:}
     expiry-hours: 168
   seed-demo: ${SEED_DEMO:false}
+  # Left empty, the demo account gets a random password, printed in the log when it is created.
+  demo-password: ${DEMO_PASSWORD:}

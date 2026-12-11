@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-Sign in with `demo@learntrack.dev` / `learntrack-demo`, or create an account.
+Create an account, or sign in as `demo@learntrack.dev`. Its password is printed in the API log the first time it starts; set `DEMO_PASSWORD` beforehand to choose your own.
 
 ## Run it on PostgreSQL
 
@@ -39,6 +39,7 @@ Start the API without the `local` profile, with these environment variables. Tab
 | `JWT_SECRET` | | Required. At least 32 random characters |
 | `PORT` | `8081` | |
 | `SEED_DEMO` | `false` | `true` adds the demo account |
+| `DEMO_PASSWORD` | random, printed in the log | Password for the demo account |
 
 ## Tests
 

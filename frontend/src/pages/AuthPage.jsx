@@ -69,14 +69,6 @@ export default function AuthPage({ mode }) {
           {isLogin ? 'New here? ' : 'Already have an account? '}
           <Link to={isLogin ? '/register' : '/login'} state={state}>{isLogin ? 'Create an account' : 'Sign in'}</Link>
         </p>
-        {import.meta.env.DEV && isLogin && (
-          <p className="muted">
-            Running locally?{' '}
-            <button type="button" className="text-btn" onClick={() => setForm({ ...form, email: 'demo@learntrack.dev', password: 'learntrack-demo' })}>
-              Fill in the demo account
-            </button>
-          </p>
-        )}
       </form>
     </div>
   );
