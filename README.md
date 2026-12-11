@@ -1,40 +1,52 @@
-# LearnTrack — Intelligent Learning Progress Tracking & Skill Development
+# LearnTrack
 
-LearnTrack is an intelligent learning progress tracking and personalized skill development platform designed for students and developers to manage roadmaps, track study sessions, maintain consistency streaks, and analyze skill gaps.
+Plan what to learn, time your study, and see where the hours went.
 
-## 🚀 Tech Stack
+- **Today:** your week as a timetable, with each session drawn when it happened, and what is due next
+- **Roadmaps:** subjects, topics, deadlines and links, from scratch or a template
+- **Study log:** a timer that survives reloads and pauses, or sessions added by hand
+- **Goals** and **Progress:** streaks, a study calendar, and milestones
+- **Skill gap:** what a career role asks for against what you have studied, with a week-by-week plan
 
-- **Frontend**: React 18, Vite, Tailwind CSS, React Router v6, Recharts, Lucide Icons, Axios, React Hot Toast
-- **Backend Architecture**: Spring Boot, Spring Security (JWT), Spring Data JPA, PostgreSQL
-- **AI Microservice**: Python, FastAPI, Role-Skill Evaluation Engine
+Built with React and Vite, Spring Boot 3.5 (Spring Security with JWT, Spring Data JPA, Flyway) and PostgreSQL.
 
-## 📂 Project Structure
+## Run it on your machine
 
-```text
-LearnTrack/
-├── frontend/
-│   ├── src/
-│   │   ├── api/             # Axios configuration
-│   │   ├── components/      # UI components (common, dashboard, layout, roadmap)
-│   │   ├── context/         # AuthContext
-│   │   ├── hooks/           # useAuth hook
-│   │   ├── pages/           # Dashboard, Roadmaps, Sessions, Goals, Analytics, Achievements, AI Insights, Profile
-│   │   └── utils/           # Helper utilities
-│   ├── package.json
-│   └── vite.config.js
-└── README.md
-```
+You need Java 21 or newer, Maven and Node 20.19 or newer. No database is needed: the `local` profile keeps its data in a file.
 
-## 🛠️ Getting Started
-
-### Prerequisites
-- Node.js (v18+) & npm
-
-### Running the Frontend
 ```bash
+# 1. API, on http://localhost:8081
+cd backend
+mvn spring-boot:run "-Dspring-boot.run.profiles=local"
+
+# 2. Web app, on http://localhost:5173 (in a second terminal)
 cd frontend
 npm install
 npm run dev
 ```
 
-The application will be running at `http://localhost:5173/`.
+Sign in with `demo@learntrack.dev` / `learntrack-demo`, or create an account.
+
+## Run it on PostgreSQL
+
+Start the API without the `local` profile, with these environment variables. Tables are created on first start.
+
+| Variable | Default | |
+|---|---|---|
+| `DB_URL` | `jdbc:postgresql://localhost:5432/learntrack` | |
+| `DB_USER` | `learntrack` | |
+| `DB_PASSWORD` | | |
+| `JWT_SECRET` | | Required. At least 32 random characters |
+| `PORT` | `8081` | |
+| `SEED_DEMO` | `false` | `true` adds the demo account |
+
+## Tests
+
+```bash
+cd backend && mvn test
+cd frontend && npm test
+```
+
+## Team 36
+
+Mini Project II (BCSJ 0962): Rishabh Chaudhary, Akshit Jaiswal, Devesh Tiwari, Palak Khandelwal

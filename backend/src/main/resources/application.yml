@@ -1,0 +1,24 @@
+# Default profile: PostgreSQL. Every secret comes from the environment.
+# To run without a database server, use the "local" profile (application-local.yml).
+server:
+  port: ${PORT:8081}
+spring:
+  application:
+    name: learntrack
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/learntrack}
+    username: ${DB_USER:learntrack}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_batch_fetch_size: 50
+management:
+  endpoints.web.exposure.include: health
+learntrack:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiry-hours: 168
+  seed-demo: ${SEED_DEMO:false}

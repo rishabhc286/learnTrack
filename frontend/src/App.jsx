@@ -1,41 +1,49 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
-import Layout from './components/layout/Layout';
-import ProtectedRoute from './components/common/ProtectedRoute';
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import Layout from './components/Layout';
+import { ConfirmProvider } from './components/Dialog';
+import { useAuth } from './context/AuthContext';
+import { StudyProvider } from './context/StudyContext';
 import AuthPage from './pages/AuthPage';
-import DashboardPage from './pages/DashboardPage';
-import ProfilePage from './pages/ProfilePage';
+import TodayPage from './pages/TodayPage';
 import RoadmapsPage from './pages/RoadmapsPage';
-import RoadmapDetailPage from './pages/RoadmapDetailPage';
-import SessionsPage from './pages/SessionsPage';
+import RoadmapPage from './pages/RoadmapPage';
+import LogPage from './pages/LogPage';
 import GoalsPage from './pages/GoalsPage';
-import AnalyticsPage from './pages/AnalyticsPage';
-import AchievementsPage from './pages/AchievementsPage';
-import AiInsightsPage from './pages/AiInsightsPage';
+import ProgressPage from './pages/ProgressPage';
+import SkillsPage from './pages/SkillsPage';
+import ProfilePage from './pages/ProfilePage';
 
-function ProtectedLayout({ children }) {
+function SignedIn() {
+  const { user } = useAuth();
+  const location = useLocation();
+  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   return (
-    <ProtectedRoute>
-      <Layout>{children}</Layout>
-    </ProtectedRoute>
+    <ConfirmProvider>
+      <StudyProvider key={user.id}>
+        <Layout>
+          <Outlet />
+        </Layout>
+      </StudyProvider>
+    </ConfirmProvider>
   );
 }
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/login" element={<AuthPage mode="login" />} />
-      <Route path="/register" element={<AuthPage mode="register" />} />
-      <Route path="/dashboard" element={<ProtectedLayout><DashboardPage /></ProtectedLayout>} />
-      <Route path="/profile" element={<ProtectedLayout><ProfilePage /></ProtectedLayout>} />
-      <Route path="/roadmaps" element={<ProtectedLayout><RoadmapsPage /></ProtectedLayout>} />
-      <Route path="/roadmaps/:roadmapId" element={<ProtectedLayout><RoadmapDetailPage /></ProtectedLayout>} />
-      <Route path="/sessions" element={<ProtectedLayout><SessionsPage /></ProtectedLayout>} />
-      <Route path="/goals" element={<ProtectedLayout><GoalsPage /></ProtectedLayout>} />
-      <Route path="/analytics" element={<ProtectedLayout><AnalyticsPage /></ProtectedLayout>} />
-      <Route path="/achievements" element={<ProtectedLayout><AchievementsPage /></ProtectedLayout>} />
-      <Route path="/ai-insights" element={<ProtectedLayout><AiInsightsPage /></ProtectedLayout>} />
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
-      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/login" element={<AuthPage key="login" mode="login" />} />
+      <Route path="/register" element={<AuthPage key="register" mode="register" />} />
+      <Route element={<SignedIn />}>
+        <Route path="/" element={<TodayPage />} />
+        <Route path="/roadmaps" element={<RoadmapsPage />} />
+        <Route path="/roadmaps/:id" element={<RoadmapPage />} />
+        <Route path="/log" element={<LogPage />} />
+        <Route path="/goals" element={<GoalsPage />} />
+        <Route path="/progress" element={<ProgressPage />} />
+        <Route path="/skills" element={<SkillsPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
     </Routes>
   );
 }

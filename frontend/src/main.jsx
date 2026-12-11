@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import App from './App';
 import { AuthProvider } from './context/AuthContext';
+import '@fontsource-variable/schibsted-grotesk';
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
@@ -11,17 +12,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <AuthProvider>
         <App />
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            duration: 3000,
-            style: {
-              borderRadius: '8px',
-              background: '#333',
-              color: '#fff',
-            },
-          }}
-        />
+        <Toaster position="bottom-center" toastOptions={{ className: 'toast', duration: 3000 }} />
       </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>
